@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpan Savaliya — AWS Cloud & DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e2e5ec;
+    --navy: #0f2044;
+    --navy-mid: #1e3a6e;
+    --blue: #2563eb;
+    --blue-light: #eff4ff;
+    --text: #1a2233;
+    --muted: #6b7a99;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 68px;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; color: var(--navy); }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { background: var(--navy) !important; color: #fff !important; padding: 0.5rem 1.3rem; border-radius: 6px; font-size: 0.82rem !important; }
+  .nav-cta:hover { background: var(--navy-mid) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; padding-top: 68px; }
+  .hero-left { padding: 5rem 3rem 5rem 4rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+  .hero-right { padding: 5rem 4rem 5rem 3rem; background: var(--surface); display: flex; flex-direction: column; justify-content: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.85rem; background: var(--blue-light); border: 1px solid #bfcfff; border-radius: 20px; font-size: 0.72rem; font-weight: 600; color: var(--blue); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1.6rem; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 3.8vw, 3.6rem); font-weight: 700; line-height: 1.12; color: var(--navy); margin-bottom: 0.9rem; }
+  h1 span { color: var(--blue); }
+  .hero-subtitle { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 1.4rem; }
+  .hero-desc { font-size: 0.925rem; color: var(--muted); line-height: 1.8; max-width: 480px; margin-bottom: 2.4rem; }
+  .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.6rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; text-decoration: none; border-radius: 8px; transition: all 0.2s ease; cursor: pointer; border: 2px solid transparent; }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,32,68,0.2); }
+  .btn-outline { background: transparent; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--navy); transform: translateY(-1px); }
+  .btn-white { background: #fff; color: var(--navy); border-color: #fff; }
+  .btn-white:hover { background: #eff4ff; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+  .hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.3rem; }
+  .hero-stat { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem 1.2rem; transition: box-shadow 0.2s; }
+  .hero-stat:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 0.3rem; }
+  .hero-stat-num span { color: var(--blue); }
+  .hero-stat-label { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
+  .hero-location { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--muted); padding: 0.75rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0 4rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .section-sub { font-size: 0.92rem; color: var(--muted); max-width: 540px; margin-bottom: 2.8rem; line-height: 1.7; }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; transition: all 0.25s ease; }
+  .skill-card:hover { border-color: var(--blue); box-shadow: 0 8px 24px rgba(37,99,235,0.08); transform: translateY(-3px); }
+  .skill-icon { width: 42px; height: 42px; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+  .skill-cat { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.3rem; }
+  .skill-name { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { padding: 0.25rem 0.65rem; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+  /* PROJECTS */
+  #projects { background: #fff; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; }
+  .project-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: all 0.25s ease; display: flex; flex-direction: column; }
+  .project-card:hover { border-color: var(--blue); box-shadow: 0 10px 30px rgba(37,99,235,0.1); transform: translateY(-4px); }
+  .project-header { padding: 1.6rem 1.6rem 1rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .project-icon { width: 48px; height: 48px; background: var(--blue-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: 0.7rem; font-weight: 600; color: var(--muted); text-decoration: none; transition: all 0.2s; }
+  .project-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .project-body { padding: 0 1.6rem 1.4rem; flex: 1; }
+  .project-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.845rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag { padding: 0.22rem 0.65rem; background: var(--blue-light); border: 1px solid #bfcfff; border-radius: 20px; font-size: 0.68rem; font-weight: 600; color: var(--blue); }
+  .project-footer { padding: 0.9rem 1.6rem; border-top: 1px solid var(--border); font-size: 0.72rem; color: var(--muted); background: var(--surface); }
+
+  /* EXPERIENCE & EDUCATION */
+  .card-list { display: flex; flex-direction: column; gap: 1.4rem; }
+  .info-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 2rem 2.2rem; display: grid; grid-template-columns: 52px 1fr; gap: 1.5rem; align-items: start; transition: all 0.2s; }
+  .info-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); border-color: #c7d4f0; }
+  .card-logo { width: 52px; height: 52px; background: var(--blue-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .card-role { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .card-org { font-size: 0.88rem; color: var(--blue); font-weight: 500; margin-bottom: 0.5rem; }
+  .card-meta { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .card-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.75; }
+
+  /* EDUCATION */
+  #education { background: var(--surface); }
+
+  /* CERTIFICATIONS */
+  #certs { background: #fff; }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .cert-card { display: flex; gap: 1rem; align-items: center; padding: 1.3rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: all 0.2s; }
+  .cert-card:hover { background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.07); border-color: #c7d4f0; transform: translateY(-2px); }
+  .cert-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .cert-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.72rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--navy); color: #fff; }
+  #contact .section-eyebrow { color: #7ea8ff; }
+  #contact .section-heading { color: #fff; }
+  #contact .section-sub { color: #8fa4c8; max-width: 100%; }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; text-decoration: none; color: #fff; transition: all 0.2s; }
+  .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateX(4px); }
+  .contact-link-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .cl-label { font-size: 0.65rem; color: #8fa4c8; display: block; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.1rem; }
+  .cl-value { font-size: 0.85rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+  footer span { font-size: 0.78rem; color: #4e6a99; }
+  .footer-nav { display: flex; gap: 2rem; }
+  .footer-nav a { color: #4e6a99; text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+  .footer-nav a:hover { color: #8fa4c8; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-right { padding: 2rem 1.5rem 3rem; }
+    section { padding: 3rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; text-align: center; }
+    .footer-nav { justify-content: center; }
+    .info-card { grid-template-columns: 1fr; }
+    .card-logo { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Arpan <span>Savaliya</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact" class="nav-cta">Contact Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Open to Opportunities</div>
+    <h1>AWS Cloud &amp;<br><span>DevOps Engineer</span></h1>
+    <p class="hero-subtitle">Arpan Savaliya &nbsp;·&nbsp; MSCS @ CSUDH</p>
+    <p class="hero-desc">
+      AWS Certified Solutions Architect – Associate and Master's in Computer Science student at CSUDH. Skilled in AWS, Python, Linux, Docker, Kubernetes, and CI/CD pipelines. Passionate about leveraging automation and cloud-native technologies to drive innovation and improve system reliability.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get in Touch →</a>
+      <a href="https://www.linkedin.com/in/arpansavaliya" target="_blank" class="btn btn-outline">View LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="hero-stat fade-up">
+        <div class="hero-stat-num"><span>AWS</span></div>
+        <div class="hero-stat-label">Certified Solutions Architect</div>
+      </div>
+      <div class="hero-stat fade-up">
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Certifications Earned</div>
+      </div>
+      <div class="hero-stat fade-up">
+        <div class="hero-stat-num">2<span>+</span></div>
+        <div class="hero-stat-label">Years of Experience</div>
+      </div>
+      <div class="hero-stat fade-up">
+        <div class="hero-stat-num"><span>M.S.</span></div>
+        <div class="hero-stat-label">Computer Science · Dec 2026</div>
+      </div>
+    </div>
+    <div class="hero-location fade-up">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Long Beach, California, United States
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 1. SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow fade-up">Technical Expertise</div>
+  <div class="section-heading fade-up">Skills &amp; Technologies</div>
+  <p class="section-sub fade-up">A comprehensive cloud engineering toolkit — from infrastructure design to fully automated deployment pipelines.</p>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-cat">Cloud Platform</div>
+      <div class="skill-name">Amazon Web Services</div>
+      <div class="skill-tags">
+        <span class="tag">ECS Fargate</span><span class="tag">EC2</span><span class="tag">S3</span>
+        <span class="tag">Lambda</span><span class="tag">VPC</span><span class="tag">IAM</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🔁</div>
+      <div class="skill-cat">CI/CD &amp; Automation</div>
+      <div class="skill-name">Pipeline Engineering</div>
+      <div class="skill-tags">
+        <span class="tag">CodePipeline</span><span class="tag">CodeBuild</span>
+        <span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🐳</div>
+      <div class="skill-cat">Containerization</div>
+      <div class="skill-name">Container Orchestration</div>
+      <div class="skill-tags">
+        <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+        <span class="tag">Helm</span><span class="tag">ECR</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">💻</div>
+      <div class="skill-cat">Languages</div>
+      <div class="skill-name">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Linux / Bash</span>
+        <span class="tag">PHP / Laravel</span><span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-cat">Infrastructure</div>
+      <div class="skill-name">IaC &amp; Monitoring</div>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span><span class="tag">CloudFormation</span><span class="tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-cat">Version Control</div>
+      <div class="skill-name">Collaboration</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span>
+        <span class="tag">GitLab</span><span class="tag">Agile</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 2. PROJECTS (right after Skills) -->
+<section id="projects">
+  <div class="section-eyebrow fade-up">Featured Work</div>
+  <div class="section-heading fade-up">Projects</div>
+  <p class="section-sub fade-up">Hands-on cloud and DevOps projects built using AWS, Docker, Kubernetes, Python, and CI/CD pipelines.</p>
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">🚀</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Containerized Microservices on AWS ECS Fargate</div>
+        <div class="project-desc">Designed and deployed a multi-service application using Docker containers on AWS ECS Fargate. Configured VPC, subnets, security groups, ALB, and IAM roles for a production-grade, serverless container environment.</div>
+        <div class="project-tags">
+          <span class="project-tag">ECS Fargate</span><span class="project-tag">Docker</span>
+          <span class="project-tag">ALB</span><span class="project-tag">VPC</span><span class="project-tag">IAM</span>
+        </div>
+      </div>
+      <div class="project-footer">☁️ Cloud Infrastructure · AWS</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">🔁</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Automated CI/CD Pipeline with CodePipeline &amp; CodeBuild</div>
+        <div class="project-desc">Built a fully automated CI/CD pipeline using AWS CodePipeline, CodeBuild, and CodeDeploy. Integrated GitHub as source, automated Docker image builds, pushed to ECR, and deployed to ECS on every commit.</div>
+        <div class="project-tags">
+          <span class="project-tag">CodePipeline</span><span class="project-tag">CodeBuild</span>
+          <span class="project-tag">ECR</span><span class="project-tag">GitHub</span><span class="project-tag">Docker</span>
+        </div>
+      </div>
+      <div class="project-footer">🔁 CI/CD Automation · AWS DevOps</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">⎈</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Kubernetes Cluster Setup &amp; App Orchestration</div>
+        <div class="project-desc">Provisioned and configured a Kubernetes cluster for deploying scalable applications. Implemented deployments, services, ConfigMaps, and Horizontal Pod Autoscaler (HPA) for auto-scaling under load.</div>
+        <div class="project-tags">
+          <span class="project-tag">Kubernetes</span><span class="project-tag">Helm</span>
+          <span class="project-tag">HPA</span><span class="project-tag">Docker</span><span class="project-tag">YAML</span>
+        </div>
+      </div>
+      <div class="project-footer">🐳 Container Orchestration · K8s</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">🏗️</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Infrastructure as Code with Terraform on AWS</div>
+        <div class="project-desc">Automated provisioning of complete AWS infrastructure using Terraform — including EC2, S3, RDS, VPC, and security groups. Used remote state with S3 backend and DynamoDB locking for team collaboration.</div>
+        <div class="project-tags">
+          <span class="project-tag">Terraform</span><span class="project-tag">EC2</span>
+          <span class="project-tag">S3</span><span class="project-tag">RDS</span><span class="project-tag">VPC</span>
+        </div>
+      </div>
+      <div class="project-footer">🏗️ Infrastructure as Code · AWS</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">🐍</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">AWS Cost Optimization Automation with Python &amp; Lambda</div>
+        <div class="project-desc">Developed a Python Lambda function to automatically stop idle EC2 instances and delete unused EBS snapshots. Scheduled via CloudWatch Events to significantly reduce monthly cloud costs.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span><span class="project-tag">AWS Lambda</span>
+          <span class="project-tag">CloudWatch</span><span class="project-tag">EC2</span><span class="project-tag">Boto3</span>
+        </div>
+      </div>
+      <div class="project-footer">🐍 Cloud Automation · Python</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-header">
+        <div class="project-icon">🔐</div>
+        <a href="#" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Secure Multi-Tier Web Application on AWS</div>
+        <div class="project-desc">Architected a highly available 3-tier web app using EC2 Auto Scaling, RDS Multi-AZ, CloudFront CDN, and WAF. Implemented least-privilege IAM policies with encryption at rest and in transit.</div>
+        <div class="project-tags">
+          <span class="project-tag">EC2</span><span class="project-tag">RDS</span>
+          <span class="project-tag">CloudFront</span><span class="project-tag">WAF</span><span class="project-tag">S3</span>
+        </div>
+      </div>
+      <div class="project-footer">🔐 Security &amp; Architecture · AWS</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 3. EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow fade-up">Professional Journey</div>
+  <div class="section-heading fade-up">Work Experience</div>
+  <p class="section-sub fade-up">Hands-on cloud and software engineering experience across academia and industry.</p>
+  <div class="card-list">
+    <div class="info-card fade-up">
+      <div class="card-logo">🎓</div>
+      <div>
+        <div class="card-role">Student Assistant</div>
+        <div class="card-org">California State University – Dominguez Hills</div>
+        <div class="card-meta">
+          <span>📅 June 2025 – January 2026</span>
+          <span>📍 Long Beach, CA</span>
+          <span>⏱ 8 months</span>
+        </div>
+        <div class="card-desc">Supporting university operations while completing the MSCS degree. Applying cloud and software engineering expertise in an academic environment.</div>
+      </div>
+    </div>
+    <div class="info-card fade-up">
+      <div class="card-logo">💼</div>
+      <div>
+        <div class="card-role">Internship Trainee</div>
+        <div class="card-org">Z Web Solutions — India</div>
+        <div class="card-meta">
+          <span>📅 January 2023 – June 2023</span>
+          <span>📍 Anklesvar, Gujarat, India</span>
+          <span>⏱ 6 months</span>
+        </div>
+        <div class="card-desc">Enhanced skills in Laravel PHP and worked on live production projects. Completed final year undergraduate capstone project with full-stack development experience.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 4. EDUCATION -->
+<section id="education">
+  <div class="section-eyebrow fade-up">Academic Background</div>
+  <div class="section-heading fade-up">Education</div>
+  <p class="section-sub fade-up">Rigorous academic training in computer science bridging theory and cloud engineering practice.</p>
+  <div class="card-list">
+    <div class="info-card fade-up">
+      <div class="card-logo">🏛️</div>
+      <div>
+        <div class="card-role">Master of Science — Computer Science</div>
+        <div class="card-org">California State University, Dominguez Hills</div>
+        <div class="card-meta">
+          <span>📅 August 2024 – December 2026</span>
+          <span>📍 Long Beach, California</span>
+        </div>
+        <div class="card-desc">Specializing in cloud computing, distributed systems, and infrastructure automation. Actively building projects with AWS, Kubernetes, and modern CI/CD toolchains.</div>
+      </div>
+    </div>
+    <div class="info-card fade-up">
+      <div class="card-logo">🎒</div>
+      <div>
+        <div class="card-role">Bachelor of Engineering — Computer Science &amp; Engineering</div>
+        <div class="card-org">Shri Sadvidhya Mandal Institute of Technology, Bharuch</div>
+        <div class="card-meta">
+          <span>📅 2019 – 2023</span>
+          <span>📍 Bharuch, Gujarat, India</span>
+        </div>
+        <div class="card-desc">Comprehensive foundation in algorithms, software engineering, databases, and computer networking principles.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5. CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-eyebrow fade-up">Credentials</div>
+  <div class="section-heading fade-up">Certifications</div>
+  <p class="section-sub fade-up">Validated expertise through industry-recognized certifications from leading technology organizations.</p>
+  <div class="certs-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-icon">☁️</div>
+      <div><div class="cert-name">AWS Academy Cloud Foundations</div><div class="cert-issuer">Amazon Web Services</div></div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">🤖</div>
+      <div><div class="cert-name">AWS Academy Machine Learning Foundations</div><div class="cert-issuer">Amazon Web Services</div></div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">🐍</div>
+      <div><div class="cert-name">Python Essentials 1</div><div class="cert-issuer">Cisco Networking Academy</div></div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">⚡</div>
+      <div><div class="cert-name">TCS ION Career Edge</div><div class="cert-issuer">Tata Consultancy Services</div></div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">🔀</div>
+      <div><div class="cert-name">Learning Git and GitHub</div><div class="cert-issuer">LinkedIn Learning</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="section-eyebrow fade-up">Let's Connect</div>
+      <div class="section-heading fade-up">Open to New Roles</div>
+      <p class="section-sub fade-up">
+        I'm actively seeking Cloud Engineering, DevOps, or SRE positions where I can architect reliable infrastructure and drive automation at scale. If you have an opportunity that aligns, I'd love to connect.
+      </p>
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;" class="fade-up">
+        <a href="mailto:arpansavaliya0609@gmail.com" class="btn btn-white">Send Email →</a>
+        <a href="https://www.linkedin.com/in/arpansavaliya" target="_blank" class="btn btn-ghost">View LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="contact-links fade-up">
+      <a href="tel:5626159422" class="contact-link">
+        <div class="contact-link-icon">📱</div>
+        <div><span class="cl-label">Phone</span><span class="cl-value">(562) 615-9422</span></div>
+      </a>
+      <a href="mailto:arpansavaliya0609@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div><span class="cl-label">Email</span><span class="cl-value">arpansavaliya0609@gmail.com</span></div>
+      </a>
+      <a href="https://www.linkedin.com/in/arpansavaliya" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>
+        <div><span class="cl-label">LinkedIn</span><span class="cl-value">linkedin.com/in/arpansavaliya</span></div>
+      </a>
+      <a href="https://arpansavaliya-0zukacw.gamma.site/" target="_blank" class="contact-link">
+        <div class="contact-link-icon">🌐</div>
+        <div><span class="cl-label">Portfolio</span><span class="cl-value">arpansavaliya-0zukacw.gamma.site</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Arpan Savaliya · All rights reserved.</span>
+  <div class="footer-nav">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
